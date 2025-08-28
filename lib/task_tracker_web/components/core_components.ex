@@ -44,6 +44,7 @@ defmodule TaskTrackerWeb.CoreComponents do
   attr :title, :string, default: nil
   attr :kind, :atom, values: [:info, :error], doc: "used for styling and flash lookup"
   attr :rest, :global, doc: "the arbitrary HTML attributes to add to the flash container"
+  slot :inner_block, doc: "optional inner block that renders the flash message"
 # Atributos que acepta el form
 
 
@@ -496,6 +497,7 @@ attr :as, :any, default: nil
 attr :multipart, :boolean, default: false
 attr :phx_submit, :any, default: nil
 attr :rest, :global
+
 
 slot :inner_block, required: true
 slot :actions

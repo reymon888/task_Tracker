@@ -18,9 +18,10 @@ defmodule TaskTrackerWeb.UserLive.Login do
   @impl true
   def handle_event("send_magic_link", %{"user" => %{"email" => email}}, socket) do
     # Si no tienes esta función, puedes comentar estas dos líneas:
-    _ = Accounts.deliver_user_login_instructions(email, &url(~p"/users/log-in/#{&1}"))
-
-    {:noreply, put_flash(socket, :info,
+      if user = Accounts.get_user_by_email(email) do
+        _ = Accounts.deliver_login_instructions(user, &url(~p"/users/log-in/#{&1}"))
+      end
+      {:noreply, put_flash(socket, :info,
       "Si tu correo está registrado, te enviamos un enlace de acceso.")
     }
   end
@@ -47,8 +48,6 @@ def render(assigns) do
       <CC.simple_form
         for={@login_with_token_form}
         id="token_form"
-        action={~p"/users/log-in"}
-        method="post"
         phx-submit="send_magic_link"
         :let={f}
       >
